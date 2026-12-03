@@ -35,6 +35,14 @@ h1{margin:0;font:400 clamp(2.6rem,10vw,5.2rem)/1.02 var(--marker);letter-spacing
 .status{margin:.9rem 0 0;font-size:.95rem;color:var(--muted)}
 .contact{margin-top:2.4rem;color:var(--ink);font-weight:500}
 .contact a{color:var(--tape);text-underline-offset:4px}
+.alt{margin-top:2.6rem;width:min(100%,560px)}
+.alt h2{margin:0 0 1rem;font:500 1.05rem var(--body);color:var(--muted)}
+.links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.7rem}
+.links a{display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;height:100%;padding:.8rem 1rem;border-radius:12px;background:#111;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink);text-decoration:none;font-weight:600;text-align:left;transition:box-shadow .15s}
+.links a small{font-weight:400;font-size:.82rem;color:var(--muted);overflow-wrap:anywhere}
+.links a:hover{box-shadow:inset 0 0 0 1.5px var(--tape)}
+.coffee{display:inline-block;margin-top:1.2rem;padding:.85rem 1.6rem;border-radius:999px;background:var(--tape);color:#000;font-weight:600;text-decoration:none}
+.coffee:hover{filter:brightness(1.1)}
 :focus-visible{outline:3px solid var(--ring);outline-offset:3px;border-radius:4px}
 .tape{height:34px;background:repeating-linear-gradient(-45deg,var(--tape) 0 18px,#000 18px 36px);border-top:2px solid #000}
 footer{padding:1rem;text-align:center;color:var(--muted);font-size:.9rem}
@@ -59,10 +67,22 @@ footer{padding:1rem;text-align:center;color:var(--muted);font-size:.9rem}
     <p class="lead">fauzy.eu.org sedang dalam perbaikan. Tidak lama lagi halaman ini kembali dengan tampilan yang lebih baik.</p>
     <div class="bar" aria-hidden="true"><i></i></div>
     <p class="status">Perbaikan sedang berjalan</p>
-    <p class="contact">Perlu sesuatu sekarang? Tulis ke <a href="mailto:wildan@fauzy.eu.org">wildan@fauzy.eu.org</a></p>
+    <section class="alt" aria-labelledby="alt-h">
+      <h2 id="alt-h">Kunjungi tautan alternatif</h2>
+      <ul class="links">
+        <li><a href="https://notes.fauzy.eu.org">Notes<small>notes.fauzy.eu.org</small></a></li>
+        <li><a href="https://wildan.fauzy.eu.org">Blog<small>wildan.fauzy.eu.org</small></a></li>
+        <li><a href="https://porto.fauzy.eu.org">Portofolio<small>porto.fauzy.eu.org</small></a></li>
+        <li><a href="https://about.fauzy.eu.org">Biodata<small>about.fauzy.eu.org</small></a></li>
+        <li><a href="https://search.fauzy.eu.org">Pencarian<small>search.fauzy.eu.org</small></a></li>
+        <li><a href="https://medium.com/jurnal" rel="noopener">Jurnal<small>medium.com/jurnal</small></a></li>
+      </ul>
+      <a class="coffee" href="https://wildan.fauzy.eu.org/address/">Belikan saya kopi</a>
+    </section>
+    <p class="contact">Perlu sesuatu sekarang? Tulis ke <a href="mailto:hello@fauzy.eu.org">hello@fauzy.eu.org</a></p>
   </main>
   <div class="tape" aria-hidden="true"></div>
-  <footer>© <span id="yr">2045</span> fauzy.eu.org</footer>
+  <footer>© <span id="yr">2026</span> fauzy.eu.org</footer>
 </div>
 <script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
 </body>
