@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>fauzy.eu.org sedang dalam perbaikan</title>
+<meta name="description" content="fauzy.eu.org sedang dalam perbaikan dan akan segera kembali.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000000; --ink:#FFFFFF; --muted:#A8A8A8; --line:#2E2E2E; --tape:#FFD84D; --ring:#FFD84D;
+  --marker:"Permanent Marker","Marker Felt","Comic Sans MS",cursive;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body);overflow-x:hidden}
+.page{min-height:100vh;display:flex;flex-direction:column}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3rem clamp(1.4rem,6vw,2rem) 2rem}
+.gear{width:clamp(88px,22vw,128px);height:auto;margin-bottom:2rem;color:var(--ink);filter:url(#rough);animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{margin:0;font:400 clamp(2.6rem,10vw,5.2rem)/1.02 var(--marker);letter-spacing:-.015em;filter:url(#rough)}
+.lead{max-width:30rem;margin:1.4rem 0 2.2rem;color:var(--muted);font-size:clamp(1.05rem,2.4vw,1.2rem)}
+.bar{width:min(100%,360px);height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;width:38%;height:100%;border-radius:99px;background:var(--tape);animation:slide 1.8s ease-in-out infinite alternate}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(163%)}}
+.status{margin:.9rem 0 0;font-size:.95rem;color:var(--muted)}
+.contact{margin-top:2.4rem;color:var(--ink);font-weight:500}
+.contact a{color:var(--tape);text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px;border-radius:4px}
+.tape{height:34px;background:repeating-linear-gradient(-45deg,var(--tape) 0 18px,#000 18px 36px);border-top:2px solid #000}
+footer{padding:1rem;text-align:center;color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){.gear,.bar i{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<div class="page">
+  <main>
+    <svg class="gear" viewBox="0 0 100 100" fill="none" stroke="currentColor" aria-hidden="true">
+      <circle cx="50" cy="50" r="40" stroke-width="12" stroke-dasharray="8.97 8.97"/>
+      <circle cx="50" cy="50" r="33" stroke-width="9"/>
+      <circle cx="50" cy="50" r="13" stroke-width="7"/>
+    </svg>
+    <h1>Lagi dirapikan dulu</h1>
+    <p class="lead">fauzy.eu.org sedang dalam perbaikan. Tidak lama lagi halaman ini kembali dengan tampilan yang lebih baik.</p>
+    <div class="bar" aria-hidden="true"><i></i></div>
+    <p class="status">Perbaikan sedang berjalan</p>
+    <p class="contact">Perlu sesuatu sekarang? Tulis ke <a href="mailto:hello@fauzy.eu.org">hello@fauzy.eu.org</a></p>
+  </main>
+  <div class="tape" aria-hidden="true"></div>
+  <footer>© <span id="yr">2026</span> fauzy.eu.org</footer>
+</div>
+<script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
+</body>
+</html>
