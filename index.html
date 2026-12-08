@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0b0e14">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" id="meta-theme" content="#0b0e14">
 <title>Wildan Fauzy — fauzy.eu.org</title>
-<meta name="description" content="Situs utama Wildan Fauzy. Jelajahi blog, portofolio, biodata, perpustakaan digital PerpusDigital, dan panduan kebebasan finansial.">
+<meta name="description" id="meta-desc" content="Situs utama Wildan Fauzy. Jelajahi blog, portofolio, biodata, perpustakaan digital PerpusDigital, dan panduan kebebasan finansial.">
 <link rel="canonical" href="https://fauzy.eu.org/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Wildan Fauzy — fauzy.eu.org">
@@ -14,31 +14,54 @@
 <meta property="og:url" content="https://fauzy.eu.org/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e14'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' fill='%23f5c451' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<script>
+(function(){
+  var t="dark", l="id";
+  try{
+    t=localStorage.getItem("fz-theme")||(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");
+    l=localStorage.getItem("fz-lang")||"id";
+  }catch(e){}
+  document.documentElement.setAttribute("data-theme",t);
+  document.documentElement.setAttribute("lang",l);
+  document.documentElement.setAttribute("data-lang",l);
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0b0e14; --bg2:#0e1220; --card:rgba(255,255,255,.04); --card-brd:rgba(255,255,255,.09);
+  --card-hover:rgba(255,255,255,.06); --header-bg:rgba(11,14,20,.72); --header-brd:rgba(255,255,255,.06);
   --ink:#f2f4f8; --muted:#a7b0c0; --gold:#f5c451; --gold2:#ffb020; --violet:#7c6cf0;
+  --glow1:rgba(245,196,81,.14); --glow2:rgba(124,108,240,.16); --glow3:rgba(245,196,81,.07);
+  --ic-bg:rgba(245,196,81,.12);
   --head:"Sora",system-ui,sans-serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
   --rad:18px; --maxw:1120px;
   color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#f5f6fa; --bg2:#eceef5; --card:rgba(17,22,38,.045); --card-brd:rgba(17,22,38,.12);
+  --card-hover:rgba(17,22,38,.07); --header-bg:rgba(245,246,250,.8); --header-brd:rgba(17,22,38,.08);
+  --ink:#131826; --muted:#57617a; --gold:#b97f06; --gold2:#d99a06; --violet:#5d4fd0;
+  --glow1:rgba(245,180,30,.16); --glow2:rgba(124,108,240,.13); --glow3:rgba(245,180,30,.08);
+  --ic-bg:rgba(217,154,6,.14);
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{
   margin:0;background:var(--bg);color:var(--ink);
   font:400 1.0625rem/1.65 var(--body);
-  overflow-x:clip;
+  overflow-x:clip;transition:background .3s,color .3s;
   padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);
 }
 body::before{
   content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:
-    radial-gradient(560px 380px at 12% -6%, rgba(245,196,81,.14), transparent 62%),
-    radial-gradient(680px 460px at 88% 4%, rgba(124,108,240,.16), transparent 62%),
-    radial-gradient(760px 560px at 50% 108%, rgba(245,196,81,.07), transparent 60%),
+    radial-gradient(560px 380px at 12% -6%, var(--glow1), transparent 62%),
+    radial-gradient(680px 460px at 88% 4%, var(--glow2), transparent 62%),
+    radial-gradient(760px 560px at 50% 108%, var(--glow3), transparent 60%),
     linear-gradient(180deg,var(--bg),var(--bg2));
 }
 a{color:inherit}
@@ -48,13 +71,13 @@ a{color:inherit}
 header{
   position:sticky;top:0;z-index:50;
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  background:rgba(11,14,20,.72);border-bottom:1px solid rgba(255,255,255,.06);
+  background:var(--header-bg);border-bottom:1px solid var(--header-brd);
 }
-.nav{display:flex;align-items:center;gap:1.2rem;min-height:68px}
+.nav{display:flex;align-items:center;gap:1rem;min-height:68px}
 .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font:700 1.12rem var(--head);letter-spacing:-.01em}
 .brand .dot{
   width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none;
-  background:linear-gradient(140deg,var(--gold),var(--gold2));color:#191203;
+  background:linear-gradient(140deg,#f5c451,#ffb020);color:#191203;
   font:800 1.15rem Georgia,serif;box-shadow:0 6px 18px rgba(245,196,81,.35);
 }
 .brand small{display:block;font:500 .68rem var(--body);color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
@@ -64,12 +87,27 @@ header{
   display:inline-block;padding:.55rem .9rem;border-radius:99px;text-decoration:none;
   font-weight:600;font-size:.98rem;color:var(--muted);transition:color .15s,background .15s;
 }
-.nav ul a:hover,.nav ul a:focus-visible{color:var(--ink);background:rgba(255,255,255,.06)}
-.gh{
-  display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;flex:none;
-  border:1px solid var(--card-brd);background:var(--card);color:var(--ink);transition:transform .15s,border-color .15s;
+.nav ul a:hover,.nav ul a:focus-visible{color:var(--ink);background:var(--card-hover)}
+.controls{display:flex;align-items:center;gap:.55rem;margin-left:auto}
+.nav nav + .controls{margin-left:0}
+.lang{
+  display:flex;padding:3px;border-radius:99px;border:1px solid var(--card-brd);background:var(--card);
 }
-.gh:hover{transform:translateY(-1px);border-color:rgba(245,196,81,.5)}
+.lang button{
+  border:0;background:transparent;color:var(--muted);cursor:pointer;
+  font:700 .82rem var(--body);padding:.32rem .62rem;border-radius:99px;letter-spacing:.03em;
+  transition:background .15s,color .15s;
+}
+.lang button[aria-pressed="true"]{background:linear-gradient(140deg,#f5c451,#ffb020);color:#191203}
+.theme-btn{
+  display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;flex:none;cursor:pointer;
+  border:1px solid var(--card-brd);background:var(--card);color:var(--ink);
+  transition:transform .15s,border-color .15s;
+}
+.theme-btn:hover{transform:translateY(-1px);border-color:rgba(245,196,81,.5)}
+.theme-btn .sun{display:none}
+:root[data-theme="light"] .theme-btn .sun{display:block}
+:root[data-theme="light"] .theme-btn .moon{display:none}
 
 /* ---------- hero ---------- */
 .hero{padding:clamp(3.4rem,9vw,6.5rem) 0 clamp(2.6rem,6vw,4rem);text-align:center}
@@ -84,8 +122,12 @@ header{
   font:800 clamp(2.5rem,7.2vw,4.4rem)/1.08 var(--head);letter-spacing:-.02em;
 }
 .hero h1 .grad{
-  background:linear-gradient(92deg,var(--gold) 10%,#ffd97a 45%,var(--violet) 95%);
+  background:linear-gradient(92deg,#f5c451 10%,#ffd97a 45%,var(--violet) 95%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+:root[data-theme="light"] .hero h1 .grad{
+  background:linear-gradient(92deg,#c07f04 10%,#d99a06 45%,var(--violet) 95%);
+  -webkit-background-clip:text;background-clip:text;
 }
 .hero p{max-width:56ch;margin:0 auto;color:var(--muted);font-size:clamp(1.05rem,2.4vw,1.22rem)}
 .cta{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:2.1rem}
@@ -94,10 +136,10 @@ header{
   text-decoration:none;font-weight:700;font-size:1rem;transition:transform .15s,box-shadow .15s,border-color .15s;
 }
 .btn:active{transform:scale(.98)}
-.btn-gold{background:linear-gradient(140deg,var(--gold),var(--gold2));color:#191203;box-shadow:0 10px 26px rgba(245,196,81,.28)}
+.btn-gold{background:linear-gradient(140deg,#f5c451,#ffb020);color:#191203;box-shadow:0 10px 26px rgba(245,196,81,.28)}
 .btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(245,196,81,.36)}
 .btn-ghost{border:1px solid var(--card-brd);background:var(--card);color:var(--ink)}
-.btn-ghost:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.25)}
+.btn-ghost:hover{transform:translateY(-2px);border-color:var(--card-brd)}
 
 /* ---------- sections ---------- */
 section{padding:clamp(2.2rem,6vw,3.6rem) 0}
@@ -110,10 +152,10 @@ section{padding:clamp(2.2rem,6vw,3.6rem) 0}
   background:var(--card);border:1px solid var(--card-brd);text-decoration:none;
   transition:transform .18s,border-color .18s,background .18s;
 }
-.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:rgba(245,196,81,.45);background:rgba(255,255,255,.06)}
+.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:rgba(245,196,81,.45);background:var(--card-hover)}
 .card .ic{
   width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:.35rem;
-  background:rgba(245,196,81,.12);color:var(--gold);
+  background:var(--ic-bg);color:var(--gold);
 }
 .card h3{margin:0;font:700 1.16rem var(--head)}
 .card p{margin:0;color:var(--muted);font-size:.98rem;flex:1}
@@ -123,7 +165,7 @@ section{padding:clamp(2.2rem,6vw,3.6rem) 0}
 
 .about{
   border:1px solid var(--card-brd);border-radius:calc(var(--rad) + 6px);
-  background:linear-gradient(150deg,rgba(245,196,81,.08),rgba(124,108,240,.07) 55%,rgba(255,255,255,.02));
+  background:linear-gradient(150deg,rgba(245,196,81,.08),rgba(124,108,240,.07) 55%,var(--card));
   padding:clamp(1.6rem,5vw,2.8rem);
 }
 .about h2{margin:0 0 .7rem;font:700 clamp(1.6rem,4.4vw,2.2rem)/1.15 var(--head)}
@@ -139,7 +181,7 @@ section{padding:clamp(2.2rem,6vw,3.6rem) 0}
 .contact p{margin:0 auto 1.6rem;color:var(--muted);max-width:52ch}
 
 footer{
-  border-top:1px solid rgba(255,255,255,.06);margin-top:1rem;
+  border-top:1px solid var(--header-brd);margin-top:1rem;
   padding:1.6rem 0 calc(1.6rem + env(safe-area-inset-bottom,0px));
   color:var(--muted);font-size:.95rem;
 }
@@ -148,11 +190,11 @@ footer{
 .foot a:hover{color:var(--gold)}
 
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
-@media (max-width:640px){
-  .nav{gap:.7rem;min-height:60px}
+@media (max-width:720px){
+  .nav{gap:.6rem;min-height:60px}
   .brand small{display:none}
-  .nav ul a{padding:.5rem .55rem;font-size:.92rem}
-  .nav ul li:nth-child(3){display:none}
+  .brand{font-size:1.02rem}
+  .nav nav{display:none}
   .stats{gap:1.1rem 1.8rem}
 }
 @media (prefers-reduced-motion:reduce){
@@ -165,81 +207,88 @@ footer{
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#beranda" aria-label="fauzy.eu.org, beranda">
+    <a class="brand" href="#beranda" aria-label="fauzy.eu.org">
       <span class="dot" aria-hidden="true">F</span>
       <span>fauzy.eu.org<small>Wildan Fauzy</small></span>
     </a>
-    <nav aria-label="Navigasi utama">
+    <nav aria-label="Main">
       <ul>
-        <li><a href="#jelajahi">Jelajahi</a></li>
-        <li><a href="#tentang">Tentang</a></li>
-        <li><a href="#kontak">Kontak</a></li>
+        <li><a href="#jelajahi" data-i18n="nav_explore">Jelajahi</a></li>
+        <li><a href="#tentang" data-i18n="nav_about">Tentang</a></li>
+        <li><a href="#kontak" data-i18n="nav_contact">Kontak</a></li>
       </ul>
     </nav>
-    <a class="gh" href="https://github.com/nadliw45" target="_blank" rel="noopener" aria-label="GitHub Wildan Fauzy">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.11-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28 1.06.78 2.14 0 1.54-.01 1.08 0 .72.53 2.37 0 0 .8 3.21-5.52C20.71 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5Z"/></svg>
-    </a>
+    <div class="controls">
+      <div class="lang" role="group" aria-label="Language / Bahasa">
+        <button type="button" id="lang-id" aria-pressed="true">ID</button>
+        <button type="button" id="lang-en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="theme-btn" id="theme-btn" aria-label="Dark / light mode">
+        <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 
 <main id="beranda">
   <div class="wrap hero">
-    <span class="eyebrow"><i aria-hidden="true"></i> Situs pribadi</span>
-    <h1>Halo, saya <span class="grad">Wildan Fauzy</span></h1>
-    <p>Selamat datang di rumah digital saya. Dari sini kamu bisa menjelajahi tulisan, portofolio, dan perpustakaan pribadi saya, semuanya dalam satu tempat.</p>
+    <span class="eyebrow"><i aria-hidden="true"></i> <span data-i18n="eyebrow">Situs pribadi</span></span>
+    <h1><span data-i18n="hero_hi">Halo, saya</span> <span class="grad">Wildan Fauzy</span></h1>
+    <p data-i18n="hero_p">Selamat datang di rumah digital saya. Dari sini kamu bisa menjelajahi tulisan, portofolio, dan perpustakaan pribadi saya, semuanya dalam satu tempat.</p>
     <div class="cta">
-      <a class="btn btn-gold" href="#jelajahi">Jelajahi situs saya</a>
-      <a class="btn btn-ghost" href="https://perpus.fauzy.eu.org">Kunjungi PerpusDigital</a>
+      <a class="btn btn-gold" href="#jelajahi" data-i18n="cta_explore">Jelajahi situs saya</a>
+      <a class="btn btn-ghost" href="https://perpus.fauzy.eu.org" data-i18n="cta_perpus">Kunjungi PerpusDigital</a>
     </div>
   </div>
 
   <section id="jelajahi" aria-labelledby="jelajahi-h">
     <div class="wrap">
       <div class="sec-head">
-        <h2 id="jelajahi-h">Jelajahi</h2>
-        <p>Semua situs dan proyek yang saya kelola, pilih yang ingin kamu kunjungi.</p>
+        <h2 id="jelajahi-h" data-i18n="explore_h">Jelajahi</h2>
+        <p data-i18n="explore_p">Semua situs dan proyek yang saya kelola, pilih yang ingin kamu kunjungi.</p>
       </div>
       <div class="grid">
         <a class="card" href="https://wildan.fauzy.eu.org">
           <span class="ic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
           <h3>Blog</h3>
-          <p>Tulisan, catatan, dan artikel seputar kripto, teknologi, buku, dan keuangan.</p>
+          <p data-i18n="c_blog">Tulisan, catatan, dan artikel seputar kripto, teknologi, buku, dan keuangan.</p>
           <span class="go">wildan.fauzy.eu.org <span aria-hidden="true">→</span></span>
         </a>
         <a class="card" href="https://perpus.fauzy.eu.org">
           <span class="ic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2Z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7Z"/></svg></span>
           <h3>PerpusDigital</h3>
-          <p>Perpustakaan digital pribadi berisi 1.028 buku dan dokumen. Cari judulnya, klik, langsung baca.</p>
+          <p data-i18n="c_perpus">Perpustakaan digital pribadi berisi 1.028 buku dan dokumen. Cari judulnya, klik, langsung baca.</p>
           <span class="go">perpus.fauzy.eu.org <span aria-hidden="true">→</span></span>
         </a>
         <a class="card" href="https://porto.fauzy.eu.org">
           <span class="ic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
-          <h3>Portofolio</h3>
-          <p>Karya dan proyek yang pernah saya kerjakan.</p>
+          <h3 data-i18n="c_porto_t">Portofolio</h3>
+          <p data-i18n="c_porto">Karya dan proyek yang pernah saya kerjakan.</p>
           <span class="go">porto.fauzy.eu.org <span aria-hidden="true">→</span></span>
         </a>
         <a class="card" href="https://about.fauzy.eu.org">
           <span class="ic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
-          <h3>Biodata</h3>
-          <p>Profil singkat dan latar belakang saya.</p>
+          <h3 data-i18n="c_bio_t">Biodata</h3>
+          <p data-i18n="c_bio">Profil singkat dan latar belakang saya.</p>
           <span class="go">about.fauzy.eu.org <span aria-hidden="true">→</span></span>
         </a>
         <a class="card" href="https://uang.fauzy.eu.org">
           <span class="ic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
-          <h3>Kebebasan Finansial</h3>
-          <p>FreedomFund, kalkulator dan panduan praktis menuju kebebasan finansial.</p>
+          <h3 data-i18n="c_uang_t">Kebebasan Finansial</h3>
+          <p data-i18n="c_uang">FreedomFund, kalkulator dan panduan praktis menuju kebebasan finansial.</p>
           <span class="go">uang.fauzy.eu.org <span aria-hidden="true">→</span></span>
         </a>
         <a class="card" href="https://search.fauzy.eu.org">
           <span class="ic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
-          <h3>Pencarian</h3>
-          <p>Mesin pencari pribadi untuk menelusuri web.</p>
+          <h3 data-i18n="c_search_t">Pencarian</h3>
+          <p data-i18n="c_search">Mesin pencari pribadi untuk menelusuri web.</p>
           <span class="go">search.fauzy.eu.org <span aria-hidden="true">→</span></span>
         </a>
         <a class="card" href="https://medium.com/jurnal" target="_blank" rel="noopener">
           <span class="ic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
-          <h3>Jurnal</h3>
-          <p>Catatan jurnal dan esai yang diterbitkan di Medium.</p>
+          <h3 data-i18n="c_jurnal_t">Jurnal</h3>
+          <p data-i18n="c_jurnal">Catatan jurnal dan esai yang diterbitkan di Medium.</p>
           <span class="go">medium.com/jurnal <span aria-hidden="true">→</span></span>
         </a>
       </div>
@@ -249,13 +298,13 @@ footer{
   <section id="tentang" aria-labelledby="tentang-h">
     <div class="wrap">
       <div class="about">
-        <h2 id="tentang-h">Tentang saya</h2>
-        <p>Saya <strong>Wildan Fauzy</strong>, penulis dan pengelola beberapa situs pribadi di domain fauzy.eu.org. Saya menulis di blog seputar teknologi, kripto, dan keuangan pribadi, serta merawat <strong>PerpusDigital</strong>, perpustakaan digital pribadi yang saya buka untuk siapa saja yang ingin membaca.</p>
-        <p>Kalau ingin mengenal saya lebih jauh, cara terbaik adalah lewat bacaan saya. Rak bukunya selalu terbuka.</p>
+        <h2 id="tentang-h" data-i18n="about_h">Tentang saya</h2>
+        <p data-i18n="about_p1">Saya Wildan Fauzy, penulis dan pengelola beberapa situs pribadi di domain fauzy.eu.org. Saya menulis di blog seputar teknologi, kripto, dan keuangan pribadi, serta merawat PerpusDigital, perpustakaan digital pribadi yang saya buka untuk siapa saja yang ingin membaca.</p>
+        <p data-i18n="about_p2">Kalau ingin mengenal saya lebih jauh, cara terbaik adalah lewat bacaan saya. Rak bukunya selalu terbuka.</p>
         <div class="stats">
-          <div><b>1.028</b><span>buku dan dokumen di PerpusDigital</span></div>
-          <div><b>7</b><span>situs dan proyek aktif</span></div>
-          <div><b>1</b><span>kalkulator kebebasan finansial</span></div>
+          <div><b>1.028</b><span data-i18n="st_books">buku dan dokumen di PerpusDigital</span></div>
+          <div><b>7</b><span data-i18n="st_sites">situs dan proyek aktif</span></div>
+          <div><b>1</b><span data-i18n="st_calc">kalkulator kebebasan finansial</span></div>
         </div>
       </div>
     </div>
@@ -263,13 +312,13 @@ footer{
 
   <section id="kontak" class="contact" aria-labelledby="kontak-h">
     <div class="wrap">
-      <h2 id="kontak-h">Kontak</h2>
-      <p>Perlu sesuatu atau sekadar ingin menyapa? Kirim email, atau traktir saya kopi sebagai dukungan.</p>
+      <h2 id="kontak-h" data-i18n="contact_h">Kontak</h2>
+      <p data-i18n="contact_p">Perlu sesuatu atau sekadar ingin menyapa? Kirim email, atau traktir saya kopi sebagai dukungan.</p>
       <div class="cta">
         <a class="btn btn-gold" href="mailto:wildan@fauzy.eu.org">wildan@fauzy.eu.org</a>
         <a class="btn btn-ghost" href="https://wildan.fauzy.eu.org/address/">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2"/><path d="M8 3v2M12 3v2"/></svg>
-          Belikan saya kopi
+          <span data-i18n="coffee">Belikan saya kopi</span>
         </a>
       </div>
     </div>
@@ -287,6 +336,83 @@ footer{
   </div>
 </footer>
 
-<script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
+<script>
+var T = {
+  id: {
+    title: "Wildan Fauzy — fauzy.eu.org",
+    desc: "Situs utama Wildan Fauzy. Jelajahi blog, portofolio, biodata, perpustakaan digital PerpusDigital, dan panduan kebebasan finansial.",
+    nav_explore: "Jelajahi", nav_about: "Tentang", nav_contact: "Kontak",
+    eyebrow: "Situs pribadi", hero_hi: "Halo, saya",
+    hero_p: "Selamat datang di rumah digital saya. Dari sini kamu bisa menjelajahi tulisan, portofolio, dan perpustakaan pribadi saya, semuanya dalam satu tempat.",
+    cta_explore: "Jelajahi situs saya", cta_perpus: "Kunjungi PerpusDigital",
+    explore_h: "Jelajahi", explore_p: "Semua situs dan proyek yang saya kelola, pilih yang ingin kamu kunjungi.",
+    c_blog: "Tulisan, catatan, dan artikel seputar kripto, teknologi, buku, dan keuangan.",
+    c_perpus: "Perpustakaan digital pribadi berisi 1.028 buku dan dokumen. Cari judulnya, klik, langsung baca.",
+    c_porto_t: "Portofolio", c_porto: "Karya dan proyek yang pernah saya kerjakan.",
+    c_bio_t: "Biodata", c_bio: "Profil singkat dan latar belakang saya.",
+    c_uang_t: "Kebebasan Finansial", c_uang: "FreedomFund, kalkulator dan panduan praktis menuju kebebasan finansial.",
+    c_search_t: "Pencarian", c_search: "Mesin pencari pribadi untuk menelusuri web.",
+    c_jurnal_t: "Jurnal", c_jurnal: "Catatan jurnal dan esai yang diterbitkan di Medium.",
+    about_h: "Tentang saya",
+    about_p1: "Saya Wildan Fauzy, penulis dan pengelola beberapa situs pribadi di domain fauzy.eu.org. Saya menulis di blog seputar teknologi, kripto, dan keuangan pribadi, serta merawat PerpusDigital, perpustakaan digital pribadi yang saya buka untuk siapa saja yang ingin membaca.",
+    about_p2: "Kalau ingin mengenal saya lebih jauh, cara terbaik adalah lewat bacaan saya. Rak bukunya selalu terbuka.",
+    st_books: "buku dan dokumen di PerpusDigital", st_sites: "situs dan proyek aktif", st_calc: "kalkulator kebebasan finansial",
+    contact_h: "Kontak", contact_p: "Perlu sesuatu atau sekadar ingin menyapa? Kirim email, atau traktir saya kopi sebagai dukungan.",
+    coffee: "Belikan saya kopi"
+  },
+  en: {
+    title: "Wildan Fauzy — fauzy.eu.org",
+    desc: "Wildan Fauzy's home on the web. Explore the blog, portfolio, profile, the PerpusDigital digital library, and a financial freedom guide.",
+    nav_explore: "Explore", nav_about: "About", nav_contact: "Contact",
+    eyebrow: "Personal site", hero_hi: "Hello, I'm",
+    hero_p: "Welcome to my digital home. From here you can explore my writing, portfolio, and personal library, all in one place.",
+    cta_explore: "Explore my sites", cta_perpus: "Visit PerpusDigital",
+    explore_h: "Explore", explore_p: "All the sites and projects I maintain — pick one to visit.",
+    c_blog: "Writings, notes, and articles on crypto, technology, books, and finance.",
+    c_perpus: "A personal digital library of 1,028 books and documents. Search a title, click, and read right away.",
+    c_porto_t: "Portfolio", c_porto: "Works and projects I have built.",
+    c_bio_t: "Profile", c_bio: "A short profile and my background.",
+    c_uang_t: "Financial Freedom", c_uang: "FreedomFund, a calculator and practical guide toward financial freedom.",
+    c_search_t: "Search", c_search: "A personal search engine for browsing the web.",
+    c_jurnal_t: "Journal", c_jurnal: "Journal notes and essays published on Medium.",
+    about_h: "About me",
+    about_p1: "I'm Wildan Fauzy, a writer and the maintainer of several personal sites under the fauzy.eu.org domain. I blog about technology, crypto, and personal finance, and I maintain PerpusDigital, a personal digital library open to anyone who wants to read.",
+    about_p2: "The best way to get to know me is through what I read. The bookshelf is always open.",
+    st_books: "books and documents on PerpusDigital", st_sites: "active sites and projects", st_calc: "financial freedom calculator",
+    contact_h: "Contact", contact_p: "Need something, or just want to say hi? Send an email, or buy me a coffee to show your support.",
+    coffee: "Buy me a coffee"
+  }
+};
+function applyLang(l){
+  var d = T[l] || T.id;
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k = el.getAttribute("data-i18n");
+    if (d[k]) el.textContent = d[k];
+  });
+  document.title = d.title;
+  var md = document.getElementById("meta-desc");
+  if (md) md.setAttribute("content", d.desc);
+  document.documentElement.setAttribute("lang", l);
+  document.documentElement.setAttribute("data-lang", l);
+  document.getElementById("lang-id").setAttribute("aria-pressed", l === "id" ? "true" : "false");
+  document.getElementById("lang-en").setAttribute("aria-pressed", l === "en" ? "true" : "false");
+  try{ localStorage.setItem("fz-lang", l); }catch(e){}
+}
+function applyTheme(t){
+  document.documentElement.setAttribute("data-theme", t);
+  var mt = document.getElementById("meta-theme");
+  if (mt) mt.setAttribute("content", t === "light" ? "#f5f6fa" : "#0b0e14");
+  try{ localStorage.setItem("fz-theme", t); }catch(e){}
+}
+document.getElementById("lang-id").addEventListener("click", function(){ applyLang("id"); });
+document.getElementById("lang-en").addEventListener("click", function(){ applyLang("en"); });
+document.getElementById("theme-btn").addEventListener("click", function(){
+  var cur = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+  applyTheme(cur);
+});
+applyLang(document.documentElement.getAttribute("data-lang") || "id");
+applyTheme(document.documentElement.getAttribute("data-theme") || "dark");
+document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
